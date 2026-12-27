@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <defs>
+    <linearGradient id="rim" x1="30" y1="20" x2="180" y2="200" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#5CF2E0"/><stop offset="1" stop-color="#009A91"/>
+    </linearGradient>
+    <linearGradient id="grip" x1="172" y1="172" x2="236" y2="236" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#007C76"/><stop offset="1" stop-color="#1CC7B9"/>
+    </linearGradient>
+    <linearGradient id="glass" x1="70" y1="20" x2="140" y2="200" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#1B4B54"/><stop offset="1" stop-color="#081417"/>
+    </linearGradient>
+    <!-- Height is latency, coloured as in the app: teal is fast, orange slow. -->
+    <linearGradient id="line" x1="0" y1="44" x2="0" y2="146" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FF7A35"/><stop offset=".5" stop-color="#FFA63D"/>
+      <stop offset=".68" stop-color="#FFC84F"/><stop offset=".82" stop-color="#41DFCF"/>
+    </linearGradient>
+    <linearGradient id="shade" x1="0" y1="48" x2="0" y2="194" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FF7A35" stop-opacity=".8"/><stop offset=".45" stop-color="#FFB040" stop-opacity=".5"/>
+      <stop offset=".64" stop-color="#41DFCF" stop-opacity=".34"/><stop offset="1" stop-color="#41DFCF" stop-opacity="0"/>
+    </linearGradient>
+    <clipPath id="lens"><circle cx="110" cy="110" r="84"/></clipPath>
+  </defs>
+  <path d="M172 172 L229 229" stroke="url(#grip)" stroke-width="38" stroke-linecap="round" fill="none"/>
+  <circle cx="110" cy="110" r="92" fill="url(#glass)"/>
+  <g clip-path="url(#lens)">
+    <path d="M10 142 H36 C46 142 48 136 56 136 C64 136 66 142 76 142 C88 142 92 136 96 122 L118 48 L140 122 C144 136 148 142 158 142 C168 142 170 138 178 138 C186 138 188 142 210 142 V200 H10 Z" fill="url(#shade)"/>
+    <path d="M10 142 H36 C46 142 48 136 56 136 C64 136 66 142 76 142 C88 142 92 136 96 122 L118 48 L140 122 C144 136 148 142 158 142 C168 142 170 138 178 138 C186 138 188 142 210 142" fill="none" stroke="url(#line)" stroke-width="13" stroke-linejoin="round"/>
+  </g>
+  <circle cx="110" cy="110" r="92" fill="none" stroke="url(#rim)" stroke-width="20"/>
+</svg>
