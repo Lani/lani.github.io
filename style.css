@@ -1,0 +1,64 @@
+/* The same look as https://apps.lani78.com/lagtective/, which is made in
+   github.com/Lani/lagtective. */
+@font-face {
+  font-family: "Google Sans Flex Tabular";
+  src: url("fonts/GoogleSansFlex-tabular.woff2") format("woff2");
+  font-weight: 400 700;
+  font-display: swap;
+}
+:root {
+  color-scheme: light dark;
+  --ground: #f2f5f5;
+  --raised: #ffffff;
+  --hairline: #dce2e4;
+  --ink: #0f181b;
+  --muted: #56646a;
+  --shadow: rgb(20 50 60 / 10%);
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ground: #0b1012;
+    --raised: #141b1e;
+    --hairline: #222b2f;
+    --ink: #ecf3f4;
+    --muted: #93a3a9;
+    --shadow: rgb(0 0 0 / 35%);
+  }
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0 auto;
+  width: min(100% - 40px, 42rem);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--ground);
+  color: var(--ink);
+  font: 430 1.0625rem/1.6 "Google Sans Flex Tabular", system-ui, sans-serif;
+  font-variation-settings: "opsz" 14, "ROND" 0;
+}
+main { flex: 1; padding-block: clamp(48px, 14vh, 140px) 64px; }
+h1 { margin: 0 0 20px; line-height: 0; }
+h1 img { max-width: 100%; height: auto; }
+h2 { margin: 0 0 2px; font-size: 1.75rem; line-height: 1.2; font-weight: 520; font-variation-settings: "opsz" 144, "ROND" 100; }
+p { margin: 0; }
+a { color: inherit; text-decoration-color: var(--muted); text-underline-offset: 0.2em; text-decoration-thickness: 1px; }
+a:hover { text-decoration-color: currentcolor; text-decoration-thickness: 2px; }
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; border-radius: 6px; }
+.lead { font-size: 1.25rem; line-height: 1.5; color: var(--muted); }
+.apps { list-style: none; margin: 48px 0 0; padding: 0; display: grid; gap: 20px; }
+/* The whole card is the link. */
+.apps li { position: relative; display: flex; align-items: center; gap: 26px; padding: 26px 28px; background: var(--raised); border: 1px solid var(--hairline); border-radius: 22px; box-shadow: 0 6px 28px var(--shadow); }
+.apps li:hover { border-color: var(--muted); }
+.apps img { flex: none; }
+.apps h2 a { text-decoration: none; }
+.apps h2 a::after { content: ""; position: absolute; inset: 0; border-radius: 22px; }
+.apps h2 a:focus-visible { outline: none; }
+.apps h2 a:focus-visible::after { outline: 2px solid var(--ink); outline-offset: 3px; }
+.for { margin-top: 6px; font-size: 0.9375rem; color: var(--muted); }
+footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 32px; padding-block: 24px 36px; border-top: 1px solid var(--hairline); color: var(--muted); font-size: 0.9375rem; }
+.horns { display: inline-block; padding: 4px; margin: -4px; }
+.horns svg { display: block; width: 19px; height: 19px; margin-bottom: -4px; }
+@media (max-width: 480px) {
+  .apps li { flex-direction: column; align-items: flex-start; gap: 16px; padding: 22px; }
+}
